@@ -1,0 +1,78 @@
+<template>
+    <lightning-card title="Stripe Payment" icon-name="standard:partner_fund_allocation">
+        <div slot="actions">
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                alternative-text="Refresh"
+                title="Refresh"
+                onclick={handleRefresh}
+                class="slds-m-right_x-small"
+            ></lightning-button-icon>
+            <lightning-button
+                variant="brand"
+                label={buttonLabel}
+                onclick={handleCreate}
+                disabled={buttonDisabled}
+                data-id="create"
+            ></lightning-button>
+        </div>
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={error}>
+                <p class="slds-text-color_error" data-id="error">{error}</p>
+            </template>
+            <template lwc:if={hasState}>
+                <dl class="slds-list_horizontal slds-wrap">
+                    <dt class="slds-item_label slds-text-color_weak">Invoice</dt>
+                    <dd class="slds-item_detail" data-id="invoice">{state.invoiceName}</dd>
+                    <dt class="slds-item_label slds-text-color_weak">Amount</dt>
+                    <dd class="slds-item_detail">
+                        <lightning-formatted-number
+                            value={state.amount}
+                            format-style="decimal"
+                            minimum-fraction-digits="2"
+                        ></lightning-formatted-number>
+                        &nbsp;<span class="slds-text-title_caps">{state.currencyCode}</span>
+                    </dd>
+                    <dt class="slds-item_label slds-text-color_weak">Status</dt>
+                    <dd class="slds-item_detail">
+                        <span class={statusClass} data-id="status">{state.status}</span>
+                    </dd>
+                    <template lwc:if={isPaid}>
+                        <dt class="slds-item_label slds-text-color_weak">Paid at</dt>
+                        <dd class="slds-item_detail">
+                            <lightning-formatted-date-time
+                                value={state.paidAt}
+                                year="numeric"
+                                month="short"
+                                day="2-digit"
+                                hour="2-digit"
+                                minute="2-digit"
+                            ></lightning-formatted-date-time>
+                        </dd>
+                    </template>
+                </dl>
+                <template lwc:if={hasLink}>
+                    <div class="slds-m-top_small slds-grid slds-grid_vertical-align-center">
+                        <a
+                            href={state.checkoutUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="slds-truncate slds-col"
+                            data-id="link"
+                            >Open checkout page</a
+                        >
+                        <lightning-button
+                            label="Copy link"
+                            icon-name="utility:copy"
+                            onclick={handleCopy}
+                            data-id="copy"
+                        ></lightning-button>
+                    </div>
+                </template>
+            </template>
+            <template lwc:else>
+                <p class="slds-text-color_weak" data-id="empty">No Stripe checkout link yet.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

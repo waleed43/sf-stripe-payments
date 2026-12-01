@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>Hierarchy</customSettingsType>
+    <description
+    >Stripe settings entered in Setup after deploy. Values are org data, never committed to source control.</description>
+    <enableFeeds>false</enableFeeds>
+    <label>Stripe Settings</label>
+    <visibility>Protected</visibility>
+</CustomObject>
