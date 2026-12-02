@@ -119,7 +119,7 @@ In Setup, go to **Named Credentials → External Credentials → Stripe → Prin
 
 ### 4. Add the component
 
-Open an Opportunity, click **Edit Page**, drag **Stripe Payment** onto the page, then save and activate. Repeat for Invoice if you want.
+The deploy includes the **Invoices** tab and the `Invoice_Record_Page` FlexiPage, set as the default Invoice record page. To use it on Opportunities too, open an Opportunity, click **Edit Page**, drag **Stripe Payment** onto the page, then save and activate. Optional demo data: `sf apex run --file scripts/apex/demo-data.apex`.
 
 To test, create a link and pay with Stripe's test card `4242 4242 4242 4242`. The status changes to **Paid** live.
 
@@ -146,9 +146,27 @@ A GitHub Actions workflow that runs these checks is included at `ci/github-actio
 - Apex testing: `HttpCalloutMock`, `RestContext` simulation, `System.runAs` with a permission-set user, and `USER_MODE` enforcement
 - LWC: `@wire` plus imperative Apex, `refreshApex`, clipboard API, toasts and Jest mocks for empApi
 
-## Screenshots and demo
+## Tested in a Developer Edition org
 
-Screenshots and a short demo video will be added after the project is deployed to a Developer Edition org. The code has not been deployed to an org yet. Apex tests are written but have not been run in an org, while the LWC Jest tests, linting and formatting checks pass locally.
+Deployed with `sf project deploy start` to a free Salesforce Developer Edition org on 2 Dec 2026. The Apex tests were run there with `sf apex run test --code-coverage`:
+
+| Tests | Result      | Coverage of this project's classes and triggers |
+| ----- | ----------- | ----------------------------------------------- |
+| 22    | all passing | **99.3%** (270/272 lines)                       |
+
+![Apex test results](docs/screenshots/apex-test-results.png)
+
+## Screenshots
+
+These are from the demo org. **No Stripe key is set in the demo org, and no real payment was made.** The "Paid" invoice was set to Paid by hand to show that state of the component. The callout and the webhook are covered by the mocked Apex tests above. A live run needs a Stripe test-mode key and a Site (see Setup).
+
+**Paid invoice**
+
+![Stripe Payment component on a paid invoice](docs/screenshots/invoice-paid.png)
+
+**Draft invoice, ready to create a checkout link**
+
+![Stripe Payment component on a draft invoice](docs/screenshots/invoice-draft.png)
 
 ## Licence
 
