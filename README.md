@@ -4,6 +4,12 @@
 
 From an **Opportunity** or **Invoice**, a sales rep clicks one button to get a **Stripe Checkout** payment link. When the customer pays, Stripe calls a **signed webhook** on a Salesforce Site. Apex verifies the HMAC signature, marks the invoice as paid and publishes a **Platform Event**, so the record page updates live without a refresh.
 
+## Demo video
+
+[![Demo of sf-stripe-payments](docs/demo/demo.gif)](docs/demo/demo.mp4)
+
+Click the preview to open the full 46 s walkthrough ([`docs/demo/demo.mp4`](docs/demo/demo.mp4)), recorded in a Salesforce Developer Edition org with clearly fake "Demo" data. A Paid and a Draft invoice, then a **simulated** Stripe result (an Apex script updates the invoice and publishes the Platform Event) that the component picks up live. No real Stripe key is set and no real payment is made.
+
 ## The problem
 
 Teams that sell in Salesforce often take payment somewhere else. Reps email invoices by hand, finance checks the Stripe dashboard, and someone copies "paid" back into the CRM days later. Payment status is never trusted, because it is never live.
