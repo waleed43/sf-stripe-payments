@@ -8,7 +8,7 @@ From an **Opportunity** or **Invoice**, a sales rep clicks one button to get a *
 
 [![Demo of sf-stripe-payments](docs/demo/demo.gif)](docs/demo/demo.mp4)
 
-Click the preview to open the full 46 s walkthrough ([`docs/demo/demo.mp4`](docs/demo/demo.mp4)), recorded in a Salesforce Developer Edition org with clearly fake "Demo" data. A Paid and a Draft invoice, then a **simulated** Stripe result (an Apex script updates the invoice and publishes the Platform Event) that the component picks up live. No real Stripe key is set and no real payment is made.
+Click the preview to open the full 48 s walkthrough with English voiceover ([`docs/demo/demo.mp4`](docs/demo/demo.mp4); [transcript](docs/demo/narration.md)), recorded in a Salesforce Developer Edition org with clearly fake "Demo" data. A Paid and a Draft invoice, then a **simulated** Stripe result (an Apex script updates the invoice and publishes the Platform Event) that the component picks up live. No real Stripe key is set and no real payment is made.
 
 ## The problem
 
